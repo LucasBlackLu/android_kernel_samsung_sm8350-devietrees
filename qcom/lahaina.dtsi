@@ -3444,3 +3444,18 @@ soc: soc { };
  * ext_disp without a separate display DTBO.
  */
 #include "display-devicetree/display/lahaina-sde.dtsi"
+
+/*
+ * CLO camera base nodes (camera-devicetree subtree). Kept in the base DTB so
+ * board overlays (Samsung t2q camera) resolve cam_cci0/cam_cci1 and the
+ * csiphy/CPAS/IFE/IPE/BPS/JPEG camera controller nodes without a separate
+ * camera DTBO.
+ */
+#include "camera-devicetree/lahaina-camera.dtsi"
+
+/*
+ * CLO WLAN/CNSS base nodes (wlan-devicetree subtree). Kept in the base DTB so
+ * board overlays (Samsung t2q wifi) resolve wlan and cnss_pci (QCA6490 PCIe
+ * WLAN) without a separate cnss DTBO.
+ */
+#include "wlan-devicetree/lahaina-qca6490-cnss.dtsi"
