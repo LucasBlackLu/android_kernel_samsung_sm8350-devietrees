@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Optional aggregator for the Samsung t2q subsystem overlays that need base
- * devicetree labels not yet present in the CLO 6.12 devicetree repository.
+ * Optional aggregator for the Samsung t2q subsystem overlays that still need
+ * base devicetree labels not present in the CLO 6.12 devicetree repository.
  *
- * The display overlay is already included directly by the t2q board overlays
- * (SDE base nodes merged via the display-devicetree subtree). Do not include
- * this aggregator until the audio, camera and WLAN base devicetree nodes are
- * merged into the lahaina base; otherwise the combined DTB build fails on
- * unresolved overlay symbols. For REV0.5/REV0.6 also include
- * lahaina-t2q-camera-r11.dtsi.
+ * The display, camera and wifi overlays are already included directly by the
+ * t2q board overlays (their base nodes merged via the display/camera/wlan
+ * devicetree subtrees). Only the audio overlay remains staged here: its legacy
+ * bolero audio base nodes (bolero/lahaina_snd/q6core/lpi_tlmm/DAIs) are not
+ * provided by the AudioReach-only CLO 6.12 audio-devicetree repo. Do not
+ * include this aggregator until those audio base nodes are merged into the
+ * lahaina base; otherwise the combined DTB build fails on unresolved overlay
+ * symbols.
  */
 #include "lahaina-t2q-audio.dtsi"
-#include "lahaina-t2q-camera.dtsi"
-#include "lahaina-t2q-wifi.dtsi"
