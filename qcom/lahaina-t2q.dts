@@ -2,10 +2,11 @@
 /*
  * Samsung Galaxy S21+ 5G (t2q) standalone Lahaina board DTS.
  *
- * This carries the board-resolvable portion of the t2q configuration on top of
- * the CLO 6.12 lahaina.dtsi. Subsystem base nodes that are not provided by the
- * CLO 6.12 devicetree repository (display/audio/camera/wlan) are kept in the
- * separate lahaina-t2q-<subsystem>.dtsi files.
+ * This carries the t2q configuration on top of the CLO 6.12 lahaina.dtsi,
+ * including the Samsung display overlay (SDE base nodes come from the CLO
+ * display-devicetree subtree). Audio/camera/wlan base nodes are not yet
+ * provided by the CLO 6.12 devicetree repository and are kept in the separate
+ * lahaina-t2q-<subsystem>.dtsi files.
  */
 
 /dts-v1/;
@@ -13,6 +14,7 @@
 #include "lahaina.dtsi"
 #include "lahaina-t2q-common.dtsi"
 #include "lahaina-t2q-rev06.dtsi"
+#include "lahaina-t2q-display.dtsi"
 
 / {
 	model = "Samsung Galaxy S21+ 5G (t2q)";

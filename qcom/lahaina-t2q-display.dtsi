@@ -2,11 +2,11 @@
 /*
  * Samsung Galaxy S21+ 5G (t2q) display panels and SDE/DSI display wiring.
  *
- * Staged from the Samsung 5.4 board DTBO. This file requires the CLO 6.12
- * display base devicetree nodes (mdss_mdp, mdss_dsi0/1, mdss_dsi_phy0/1,
- * sde_dp, sde_rscc, smmu_sde_sec/unsec, ext_disp) which are not present in the
- * base devicetree repository sync. Include it in the t2q board overlay once
- * those nodes/labels are available.
+ * Staged from the Samsung 5.4 board DTBO. The CLO 6.12 display base nodes
+ * (mdss_mdp, mdss_dsi0/1, mdss_dsi_phy0/1, sde_dp, sde_rscc,
+ * smmu_sde_sec/unsec, ext_disp) come from the display-devicetree subtree
+ * (display/lahaina-sde.dtsi) wired into lahaina.dtsi. Included by the t2q
+ * board overlays and the standalone lahaina-t2q.dts.
  */
 
 &tlmm {

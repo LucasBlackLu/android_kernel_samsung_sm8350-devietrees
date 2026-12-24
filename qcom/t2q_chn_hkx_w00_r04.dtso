@@ -5,10 +5,12 @@
  * Converted from the Samsung 5.4 flattened DTBO board file and adapted to
  * the CLO 6.12 LAHAINA base devicetree.
  *
- * Subsystem blocks that still need CLO 6.12 base DT nodes are kept separately
- * in lahaina-t2q-display.dtsi, lahaina-t2q-audio.dtsi, lahaina-t2q-camera.dtsi
- * (+ lahaina-t2q-camera-r11.dtsi on r11/r13) and lahaina-t2q-wifi.dtsi.
- * Include lahaina-t2q-external.dtsi here once those base nodes are merged.
+ * The display overlay is included below; its SDE/DSI base nodes come from the
+ * CLO display-devicetree subtree wired into lahaina.dtsi. Audio/camera/wifi
+ * blocks still need CLO 6.12 base DT nodes and are kept separately in
+ * lahaina-t2q-audio.dtsi, lahaina-t2q-camera.dtsi (+ lahaina-t2q-camera-r11.dtsi
+ * on r11/r13) and lahaina-t2q-wifi.dtsi; include them here once those base
+ * nodes are merged.
  */
 
 /dts-v1/;
@@ -16,6 +18,7 @@
 
 #include "lahaina-t2q-common.dtsi"
 #include "lahaina-t2q-r04.dtsi"
+#include "lahaina-t2q-display.dtsi"
 
 / {
 	model = "Samsung T2Q PROJECT - REV0.2 (board-id,04)";
