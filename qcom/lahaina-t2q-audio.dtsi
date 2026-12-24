@@ -1,0 +1,1857 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Samsung Galaxy S21+ 5G (t2q) audio (Bolero/WCD938x/WSA/VA/LPI) wiring.
+ *
+ * Staged from the Samsung 5.4 board DTBO. Requires CLO 6.12 audio base
+ * devicetree nodes (bolero, lahaina_snd, q6core, lpi_tlmm, playback/capture
+ * DAIs and APM/APR nodes) and the display base node ext_disp_audio_codec.
+ * Include in the t2q board overlay once the audio devicetree is merged.
+ */
+
+&lpi_tlmm {
+	quat_mi2s_sck {
+		quat_mi2s_sck_sleep: quat_mi2s_sck_sleep {
+			mux {
+				pins = "gpio0";
+				function = "func2";
+			};
+			config {
+				pins = "gpio0";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_mi2s_sck_active: quat_mi2s_sck_active {
+			mux {
+				pins = "gpio0";
+				function = "func2";
+			};
+			config {
+				pins = "gpio0";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_mi2s_ws {
+		quat_mi2s_ws_sleep: quat_mi2s_ws_sleep {
+			mux {
+				pins = "gpio1";
+				function = "func2";
+			};
+			config {
+				pins = "gpio1";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_mi2s_ws_active: quat_mi2s_ws_active {
+			mux {
+				pins = "gpio1";
+				function = "func2";
+			};
+			config {
+				pins = "gpio1";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_mi2s_sd0 {
+		quat_mi2s_sd0_sleep: quat_mi2s_sd0_sleep {
+			mux {
+				pins = "gpio2";
+				function = "func2";
+			};
+			config {
+				pins = "gpio2";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_mi2s_sd0_active: quat_mi2s_sd0_active {
+			mux {
+				pins = "gpio2";
+				function = "func2";
+			};
+			config {
+				pins = "gpio2";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_mi2s_sd1 {
+		quat_mi2s_sd1_sleep: quat_mi2s_sd1_sleep {
+			mux {
+				pins = "gpio3";
+				function = "func2";
+			};
+			config {
+				pins = "gpio3";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_mi2s_sd1_active: quat_mi2s_sd1_active {
+			mux {
+				pins = "gpio3";
+				function = "func2";
+			};
+			config {
+				pins = "gpio3";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_mi2s_sd2 {
+		quat_mi2s_sd2_sleep: quat_mi2s_sd2_sleep {
+			mux {
+				pins = "gpio4";
+				function = "func2";
+			};
+			config {
+				pins = "gpio4";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_mi2s_sd2_active: quat_mi2s_sd2_active {
+			mux {
+				pins = "gpio4";
+				function = "func2";
+			};
+			config {
+				pins = "gpio4";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_mi2s_sd3 {
+		quat_mi2s_sd3_sleep: quat_mi2s_sd3_sleep {
+			mux {
+				pins = "gpio5";
+				function = "func4";
+			};
+			config {
+				pins = "gpio5";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_mi2s_sd3_active: quat_mi2s_sd3_active {
+			mux {
+				pins = "gpio5";
+				function = "func4";
+			};
+			config {
+				pins = "gpio5";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_i2s1_sck {
+		lpi_i2s1_sck_sleep: lpi_i2s1_sck_sleep {
+			mux {
+				pins = "gpio6";
+				function = "func2";
+			};
+			config {
+				pins = "gpio6";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_i2s1_sck_active: lpi_i2s1_sck_active {
+			mux {
+				pins = "gpio6";
+				function = "func2";
+			};
+			config {
+				pins = "gpio6";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_i2s1_ws {
+		lpi_i2s1_ws_sleep: lpi_i2s1_ws_sleep {
+			mux {
+				pins = "gpio7";
+				function = "func2";
+			};
+			config {
+				pins = "gpio7";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_i2s1_ws_active: lpi_i2s1_ws_active {
+			mux {
+				pins = "gpio7";
+				function = "func2";
+			};
+			config {
+				pins = "gpio7";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_i2s1_sd0 {
+		lpi_i2s1_sd0_sleep: lpi_i2s1_sd0_sleep {
+			mux {
+				pins = "gpio8";
+				function = "func2";
+			};
+			config {
+				pins = "gpio8";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_i2s1_sd0_active: lpi_i2s1_sd0_active {
+			mux {
+				pins = "gpio8";
+				function = "func2";
+			};
+			config {
+				pins = "gpio8";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_i2s1_sd1 {
+		lpi_i2s1_sd1_sleep: lpi_i2s1_sd1_sleep {
+			mux {
+				pins = "gpio9";
+				function = "func2";
+			};
+			config {
+				pins = "gpio9";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_i2s1_sd1_active: lpi_i2s1_sd1_active {
+			mux {
+				pins = "gpio9";
+				function = "func2";
+			};
+			config {
+				pins = "gpio9";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_i2s2_sck {
+		lpi_i2s2_sck_sleep: lpi_i2s2_sck_sleep {
+			mux {
+				pins = "gpio10";
+				function = "func1";
+			};
+			config {
+				pins = "gpio10";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_i2s2_sck_active: lpi_i2s2_sck_active {
+			mux {
+				pins = "gpio10";
+				function = "func1";
+			};
+			config {
+				pins = "gpio10";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_i2s2_ws {
+		lpi_i2s2_ws_sleep: lpi_i2s2_ws_sleep {
+			mux {
+				pins = "gpio11";
+				function = "func1";
+			};
+			config {
+				pins = "gpio11";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_i2s2_ws_active: lpi_i2s2_ws_active {
+			mux {
+				pins = "gpio11";
+				function = "func1";
+			};
+			config {
+				pins = "gpio11";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_i2s2_sd0 {
+		lpi_i2s2_sd0_sleep: lpi_i2s2_sd0_sleep {
+			mux {
+				pins = "gpio12";
+				function = "func2";
+			};
+			config {
+				pins = "gpio12";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_i2s2_sd0_active: lpi_i2s2_sd0_active {
+			mux {
+				pins = "gpio12";
+				function = "func2";
+			};
+			config {
+				pins = "gpio12";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_i2s2_sd1 {
+		lpi_i2s2_sd1_sleep: lpi_i2s2_sd1_sleep {
+			mux {
+				pins = "gpio13";
+				function = "func2";
+			};
+			config {
+				pins = "gpio13";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_i2s2_sd1_active: lpi_i2s2_sd1_active {
+			mux {
+				pins = "gpio13";
+				function = "func2";
+			};
+			config {
+				pins = "gpio13";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_tdm_sck {
+		quat_tdm_sck_sleep: quat_tdm_sck_sleep {
+			mux {
+				pins = "gpio0";
+				function = "func2";
+			};
+			config {
+				pins = "gpio0";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_tdm_sck_active: quat_tdm_sck_active {
+			mux {
+				pins = "gpio0";
+				function = "func2";
+			};
+			config {
+				pins = "gpio0";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_tdm_ws {
+		quat_tdm_ws_sleep: quat_tdm_ws_sleep {
+			mux {
+				pins = "gpio1";
+				function = "func2";
+			};
+			config {
+				pins = "gpio1";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_tdm_ws_active: quat_tdm_ws_active {
+			mux {
+				pins = "gpio1";
+				function = "func2";
+			};
+			config {
+				pins = "gpio1";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_tdm_sd0 {
+		quat_tdm_sd0_sleep: quat_tdm_sd0_sleep {
+			mux {
+				pins = "gpio2";
+				function = "func2";
+			};
+			config {
+				pins = "gpio2";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_tdm_sd0_active: quat_tdm_sd0_active {
+			mux {
+				pins = "gpio2";
+				function = "func2";
+			};
+			config {
+				pins = "gpio2";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_tdm_sd1 {
+		quat_tdm_sd1_sleep: quat_tdm_sd1_sleep {
+			mux {
+				pins = "gpio3";
+				function = "func2";
+			};
+			config {
+				pins = "gpio3";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_tdm_sd1_active: quat_tdm_sd1_active {
+			mux {
+				pins = "gpio3";
+				function = "func2";
+			};
+			config {
+				pins = "gpio3";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_tdm_sd2 {
+		quat_tdm_sd2_sleep: quat_tdm_sd2_sleep {
+			mux {
+				pins = "gpio4";
+				function = "func2";
+			};
+			config {
+				pins = "gpio4";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_tdm_sd2_active: quat_tdm_sd2_active {
+			mux {
+				pins = "gpio4";
+				function = "func2";
+			};
+			config {
+				pins = "gpio4";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_tdm_sd3 {
+		quat_tdm_sd3_sleep: quat_tdm_sd3_sleep {
+			mux {
+				pins = "gpio5";
+				function = "func4";
+			};
+			config {
+				pins = "gpio5";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_tdm_sd3_active: quat_tdm_sd3_active {
+			mux {
+				pins = "gpio5";
+				function = "func4";
+			};
+			config {
+				pins = "gpio5";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_tdm1_sck {
+		lpi_tdm1_sck_sleep: lpi_tdm1_sck_sleep {
+			mux {
+				pins = "gpio6";
+				function = "func2";
+			};
+			config {
+				pins = "gpio6";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_tdm1_sck_active: lpi_tdm1_sck_active {
+			mux {
+				pins = "gpio6";
+				function = "func2";
+			};
+			config {
+				pins = "gpio6";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_tdm1_ws {
+		lpi_tdm1_ws_sleep: lpi_tdm1_ws_sleep {
+			mux {
+				pins = "gpio7";
+				function = "func2";
+			};
+			config {
+				pins = "gpio7";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_tdm1_ws_active: lpi_tdm1_ws_active {
+			mux {
+				pins = "gpio7";
+				function = "func2";
+			};
+			config {
+				pins = "gpio7";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_tdm1_sd0 {
+		lpi_tdm1_sd0_sleep: lpi_tdm1_sd0_sleep {
+			mux {
+				pins = "gpio8";
+				function = "func2";
+			};
+			config {
+				pins = "gpio8";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_tdm1_sd0_active: lpi_tdm1_sd0_active {
+			mux {
+				pins = "gpio8";
+				function = "func2";
+			};
+			config {
+				pins = "gpio8";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_tdm1_sd1 {
+		lpi_tdm1_sd1_sleep: lpi_tdm1_sd1_sleep {
+			mux {
+				pins = "gpio9";
+				function = "func2";
+			};
+			config {
+				pins = "gpio9";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_tdm1_sd1_active: lpi_tdm1_sd1_active {
+			mux {
+				pins = "gpio9";
+				function = "func2";
+			};
+			config {
+				pins = "gpio9";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_tdm2_sck {
+		lpi_tdm2_sck_sleep: lpi_tdm2_sck_sleep {
+			mux {
+				pins = "gpio10";
+				function = "func1";
+			};
+			config {
+				pins = "gpio10";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_tdm2_sck_active: lpi_tdm2_sck_active {
+			mux {
+				pins = "gpio10";
+				function = "func1";
+			};
+			config {
+				pins = "gpio10";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_tdm2_ws {
+		lpi_tdm2_ws_sleep: lpi_tdm2_ws_sleep {
+			mux {
+				pins = "gpio11";
+				function = "func1";
+			};
+			config {
+				pins = "gpio11";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_tdm2_ws_active: lpi_tdm2_ws_active {
+			mux {
+				pins = "gpio11";
+				function = "func1";
+			};
+			config {
+				pins = "gpio11";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_tdm2_sd0 {
+		lpi_tdm2_sd0_sleep: lpi_tdm2_sd0_sleep {
+			mux {
+				pins = "gpio12";
+				function = "func2";
+			};
+			config {
+				pins = "gpio12";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_tdm2_sd0_active: lpi_tdm2_sd0_active {
+			mux {
+				pins = "gpio12";
+				function = "func2";
+			};
+			config {
+				pins = "gpio12";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_tdm2_sd1 {
+		lpi_tdm2_sd1_sleep: lpi_tdm2_sd1_sleep {
+			mux {
+				pins = "gpio13";
+				function = "func2";
+			};
+			config {
+				pins = "gpio13";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_tdm2_sd1_active: lpi_tdm2_sd1_active {
+			mux {
+				pins = "gpio13";
+				function = "func2";
+			};
+			config {
+				pins = "gpio13";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_aux_sck {
+		quat_aux_sck_sleep: quat_aux_sck_sleep {
+			mux {
+				pins = "gpio0";
+				function = "func2";
+			};
+			config {
+				pins = "gpio0";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_aux_sck_active: quat_aux_sck_active {
+			mux {
+				pins = "gpio0";
+				function = "func2";
+			};
+			config {
+				pins = "gpio0";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_aux_ws {
+		quat_aux_ws_sleep: quat_aux_ws_sleep {
+			mux {
+				pins = "gpio1";
+				function = "func2";
+			};
+			config {
+				pins = "gpio1";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_aux_ws_active: quat_aux_ws_active {
+			mux {
+				pins = "gpio1";
+				function = "func2";
+			};
+			config {
+				pins = "gpio1";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_aux_sd0 {
+		quat_aux_sd0_sleep: quat_aux_sd0_sleep {
+			mux {
+				pins = "gpio2";
+				function = "func2";
+			};
+			config {
+				pins = "gpio2";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_aux_sd0_active: quat_aux_sd0_active {
+			mux {
+				pins = "gpio2";
+				function = "func2";
+			};
+			config {
+				pins = "gpio2";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_aux_sd1 {
+		quat_aux_sd1_sleep: quat_aux_sd1_sleep {
+			mux {
+				pins = "gpio3";
+				function = "func2";
+			};
+			config {
+				pins = "gpio3";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_aux_sd1_active: quat_aux_sd1_active {
+			mux {
+				pins = "gpio3";
+				function = "func2";
+			};
+			config {
+				pins = "gpio3";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_aux_sd2 {
+		quat_aux_sd2_sleep: quat_aux_sd2_sleep {
+			mux {
+				pins = "gpio4";
+				function = "func2";
+			};
+			config {
+				pins = "gpio4";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_aux_sd2_active: quat_aux_sd2_active {
+			mux {
+				pins = "gpio4";
+				function = "func2";
+			};
+			config {
+				pins = "gpio4";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	quat_aux_sd3 {
+		quat_aux_sd3_sleep: quat_aux_sd3_sleep {
+			mux {
+				pins = "gpio5";
+				function = "func4";
+			};
+			config {
+				pins = "gpio5";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		quat_aux_sd3_active: quat_aux_sd3_active {
+			mux {
+				pins = "gpio5";
+				function = "func4";
+			};
+			config {
+				pins = "gpio5";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_aux1_sck {
+		lpi_aux1_sck_sleep: lpi_aux1_sck_sleep {
+			mux {
+				pins = "gpio6";
+				function = "func2";
+			};
+			config {
+				pins = "gpio6";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_aux1_sck_active: lpi_aux1_sck_active {
+			mux {
+				pins = "gpio6";
+				function = "func2";
+			};
+			config {
+				pins = "gpio6";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_aux1_ws {
+		lpi_aux1_ws_sleep: lpi_aux1_ws_sleep {
+			mux {
+				pins = "gpio7";
+				function = "func2";
+			};
+			config {
+				pins = "gpio7";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_aux1_ws_active: lpi_aux1_ws_active {
+			mux {
+				pins = "gpio7";
+				function = "func2";
+			};
+			config {
+				pins = "gpio7";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_aux1_sd0 {
+		lpi_aux1_sd0_sleep: lpi_aux1_sd0_sleep {
+			mux {
+				pins = "gpio8";
+				function = "func2";
+			};
+			config {
+				pins = "gpio8";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_aux1_sd0_active: lpi_aux1_sd0_active {
+			mux {
+				pins = "gpio8";
+				function = "func2";
+			};
+			config {
+				pins = "gpio8";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_aux1_sd1 {
+		lpi_aux1_sd1_sleep: lpi_aux1_sd1_sleep {
+			mux {
+				pins = "gpio9";
+				function = "func2";
+			};
+			config {
+				pins = "gpio9";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_aux1_sd1_active: lpi_aux1_sd1_active {
+			mux {
+				pins = "gpio9";
+				function = "func2";
+			};
+			config {
+				pins = "gpio9";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_aux2_sck {
+		lpi_aux2_sck_sleep: lpi_aux2_sck_sleep {
+			mux {
+				pins = "gpio10";
+				function = "func1";
+			};
+			config {
+				pins = "gpio10";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_aux2_sck_active: lpi_aux2_sck_active {
+			mux {
+				pins = "gpio10";
+				function = "func1";
+			};
+			config {
+				pins = "gpio10";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_aux2_ws {
+		lpi_aux2_ws_sleep: lpi_aux2_ws_sleep {
+			mux {
+				pins = "gpio11";
+				function = "func1";
+			};
+			config {
+				pins = "gpio11";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_aux2_ws_active: lpi_aux2_ws_active {
+			mux {
+				pins = "gpio11";
+				function = "func1";
+			};
+			config {
+				pins = "gpio11";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_aux2_sd0 {
+		lpi_aux2_sd0_sleep: lpi_aux2_sd0_sleep {
+			mux {
+				pins = "gpio12";
+				function = "func2";
+			};
+			config {
+				pins = "gpio12";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_aux2_sd0_active: lpi_aux2_sd0_active {
+			mux {
+				pins = "gpio12";
+				function = "func2";
+			};
+			config {
+				pins = "gpio12";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	lpi_aux2_sd1 {
+		lpi_aux2_sd1_sleep: lpi_aux2_sd1_sleep {
+			mux {
+				pins = "gpio13";
+				function = "func2";
+			};
+			config {
+				pins = "gpio13";
+				drive-strength = <0x2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+		lpi_aux2_sd1_active: lpi_aux2_sd1_active {
+			mux {
+				pins = "gpio13";
+				function = "func2";
+			};
+			config {
+				pins = "gpio13";
+				drive-strength = <0x8>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+	wsa_swr_clk_pin {
+		wsa_swr_clk_sleep: wsa_swr_clk_sleep {
+			mux {
+				pins = "gpio10";
+				function = "func2";
+			};
+			config {
+				pins = "gpio10";
+				drive-strength = <0x2>;
+				input-enable;
+				bias-pull-down;
+			};
+		};
+		wsa_swr_clk_active: wsa_swr_clk_active {
+			mux {
+				pins = "gpio10";
+				function = "func2";
+			};
+			config {
+				pins = "gpio10";
+				drive-strength = <0x2>;
+				slew-rate = <0x1>;
+				bias-disable;
+			};
+		};
+	};
+	wsa_swr_data_pin {
+		wsa_swr_data_sleep: wsa_swr_data_sleep {
+			mux {
+				pins = "gpio11";
+				function = "func2";
+			};
+			config {
+				pins = "gpio11";
+				drive-strength = <0x2>;
+				input-enable;
+				bias-pull-down;
+			};
+		};
+		wsa_swr_data_active: wsa_swr_data_active {
+			mux {
+				pins = "gpio11";
+				function = "func2";
+			};
+			config {
+				pins = "gpio11";
+				drive-strength = <0x2>;
+				slew-rate = <0x1>;
+				bias-bus-hold;
+			};
+		};
+	};
+	tx_swr_clk_sleep: tx_swr_clk_sleep {
+		mux {
+			pins = "gpio0";
+			function = "func1";
+			input-enable;
+			bias-pull-down;
+		};
+		config {
+			pins = "gpio0";
+			drive-strength = <0x2>;
+		};
+	};
+	tx_swr_clk_active: tx_swr_clk_active {
+		mux {
+			pins = "gpio0";
+			function = "func1";
+		};
+		config {
+			pins = "gpio0";
+			drive-strength = <0x4>;
+			slew-rate = <0x1>;
+			bias-disable;
+		};
+	};
+	tx_swr_data0_sleep: tx_swr_data0_sleep {
+		mux {
+			pins = "gpio1";
+			function = "func1";
+		};
+		config {
+			pins = "gpio1";
+			drive-strength = <0x2>;
+			input-enable;
+			bias-bus-hold;
+		};
+	};
+	tx_swr_data0_active: tx_swr_data0_active {
+		mux {
+			pins = "gpio1";
+			function = "func1";
+		};
+		config {
+			pins = "gpio1";
+			drive-strength = <0x4>;
+			slew-rate = <0x1>;
+			bias-bus-hold;
+		};
+	};
+	tx_swr_data1_sleep: tx_swr_data1_sleep {
+		mux {
+			pins = "gpio2";
+			function = "func1";
+		};
+		config {
+			pins = "gpio2";
+			drive-strength = <0x2>;
+			input-enable;
+			bias-pull-down;
+		};
+	};
+	tx_swr_data1_active: tx_swr_data1_active {
+		mux {
+			pins = "gpio2";
+			function = "func1";
+		};
+		config {
+			pins = "gpio2";
+			drive-strength = <0x4>;
+			slew-rate = <0x1>;
+			bias-bus-hold;
+		};
+	};
+	tx_swr_data2_sleep: tx_swr_data2_sleep {
+		mux {
+			pins = "gpio14";
+			function = "func1";
+		};
+		config {
+			pins = "gpio14";
+			drive-strength = <0x2>;
+			input-enable;
+			bias-pull-down;
+		};
+	};
+	tx_swr_data2_active: tx_swr_data2_active {
+		mux {
+			pins = "gpio14";
+			function = "func1";
+		};
+		config {
+			pins = "gpio14";
+			drive-strength = <0x4>;
+			slew-rate = <0x1>;
+			bias-bus-hold;
+		};
+	};
+	rx_swr_clk_sleep: rx_swr_clk_sleep {
+		mux {
+			pins = "gpio3";
+			function = "func1";
+		};
+		config {
+			pins = "gpio3";
+			drive-strength = <0x2>;
+			input-enable;
+			bias-pull-down;
+		};
+	};
+	rx_swr_clk_active: rx_swr_clk_active {
+		mux {
+			pins = "gpio3";
+			function = "func1";
+		};
+		config {
+			pins = "gpio3";
+			drive-strength = <0x2>;
+			slew-rate = <0x1>;
+			bias-disable;
+		};
+	};
+	rx_swr_data_sleep: rx_swr_data_sleep {
+		mux {
+			pins = "gpio4";
+			function = "func1";
+		};
+		config {
+			pins = "gpio4";
+			drive-strength = <0x2>;
+			input-enable;
+			bias-pull-down;
+		};
+	};
+	rx_swr_data_active: rx_swr_data_active {
+		mux {
+			pins = "gpio4";
+			function = "func1";
+		};
+		config {
+			pins = "gpio4";
+			drive-strength = <0x2>;
+			slew-rate = <0x1>;
+			bias-bus-hold;
+		};
+	};
+	rx_swr_data1_sleep: rx_swr_data1_sleep {
+		mux {
+			pins = "gpio5";
+			function = "func1";
+		};
+		config {
+			pins = "gpio5";
+			drive-strength = <0x2>;
+			input-enable;
+			bias-pull-down;
+		};
+	};
+	rx_swr_data1_active: rx_swr_data1_active {
+		mux {
+			pins = "gpio5";
+			function = "func1";
+		};
+		config {
+			pins = "gpio5";
+			drive-strength = <0x2>;
+			slew-rate = <0x1>;
+			bias-bus-hold;
+		};
+	};
+	cdc_dmic01_clk_active: dmic01_clk_active {
+		mux {
+			pins = "gpio6";
+			function = "func1";
+		};
+		config {
+			pins = "gpio6";
+			drive-strength = <0x2>;
+			output-high;
+		};
+	};
+	cdc_dmic01_clk_sleep: dmic01_clk_sleep {
+		mux {
+			pins = "gpio6";
+			function = "func1";
+		};
+		config {
+			pins = "gpio6";
+			drive-strength = <0x2>;
+			bias-disable;
+			output-low;
+		};
+	};
+	cdc_dmic01_data_active: dmic01_data_active {
+		mux {
+			pins = "gpio7";
+			function = "func1";
+		};
+		config {
+			pins = "gpio7";
+			drive-strength = <0x2>;
+			input-enable;
+		};
+	};
+	cdc_dmic01_data_sleep: dmic01_data_sleep {
+		mux {
+			pins = "gpio7";
+			function = "func1";
+		};
+		config {
+			pins = "gpio7";
+			drive-strength = <0x2>;
+			pull-down;
+			input-enable;
+		};
+	};
+	cdc_dmic23_clk_active: dmic23_clk_active {
+		mux {
+			pins = "gpio8";
+			function = "func1";
+		};
+		config {
+			pins = "gpio8";
+			drive-strength = <0x2>;
+			output-high;
+		};
+	};
+	cdc_dmic23_clk_sleep: dmic23_clk_sleep {
+		mux {
+			pins = "gpio8";
+			function = "func1";
+		};
+		config {
+			pins = "gpio8";
+			drive-strength = <0x2>;
+			bias-disable;
+			output-low;
+		};
+	};
+	cdc_dmic23_data_active: dmic23_data_active {
+		mux {
+			pins = "gpio9";
+			function = "func1";
+		};
+		config {
+			pins = "gpio9";
+			drive-strength = <0x2>;
+			input-enable;
+		};
+	};
+	cdc_dmic23_data_sleep: dmic23_data_sleep {
+		mux {
+			pins = "gpio9";
+			function = "func1";
+		};
+		config {
+			pins = "gpio9";
+			drive-strength = <0x2>;
+			pull-down;
+			input-enable;
+		};
+	};
+	cdc_dmic45_clk_active: dmic45_clk_active {
+		mux {
+			pins = "gpio12";
+			function = "func1";
+		};
+		config {
+			pins = "gpio12";
+			drive-strength = <0x2>;
+			output-high;
+		};
+	};
+	cdc_dmic45_clk_sleep: dmic45_clk_sleep {
+		mux {
+			pins = "gpio12";
+			function = "func1";
+		};
+		config {
+			pins = "gpio12";
+			drive-strength = <0x2>;
+			bias-disable;
+			output-low;
+		};
+	};
+	cdc_dmic45_data_active: dmic45_data_active {
+		mux {
+			pins = "gpio13";
+			function = "func1";
+		};
+		config {
+			pins = "gpio13";
+			drive-strength = <0x2>;
+			input-enable;
+		};
+	};
+	cdc_dmic45_data_sleep: dmic45_data_sleep {
+		mux {
+			pins = "gpio13";
+			function = "func1";
+		};
+		config {
+			pins = "gpio13";
+			drive-strength = <0x2>;
+			pull-down;
+			input-enable;
+		};
+	};
+};
+
+&bolero {
+	qcom,num-macros = <0x4>;
+	qcom,bolero-version = <0x4>;
+	#address-cells = <0x1>;
+	#size-cells = <0x1>;
+	bolero-clk-rsc-mngr {
+		compatible = "qcom,bolero-clk-rsc-mngr";
+		qcom,fs-gen-sequence = <0x3000 0x1 0x1 0x3004 0x3 0x3 0x3004 0x3 0x1 0x3080 0x2 0x2>;
+		qcom,rx_mclk_mode_muxsel = <0x33240d8>;
+		qcom,wsa_mclk_mode_muxsel = <0x33220d8>;
+		qcom,va_mclk_mode_muxsel = <0x33a0000>;
+		clock-names = "tx_core_clk", "tx_npl_clk", "rx_core_clk", "rx_npl_clk", "wsa_core_clk", "wsa_npl_clk", "va_core_clk", "va_npl_clk";
+		clocks = <&clock_audio_tx_1 0x0 &clock_audio_tx_2 0x0 &clock_audio_rx_1 0x0 &clock_audio_rx_2 0x0 &clock_audio_wsa_1 0x0 &clock_audio_wsa_2 0x0 &clock_audio_va_1 0x0 &clock_audio_va_2 0x0>;
+	};
+	va_macro: va-macro@3370000 {
+		compatible = "qcom,va-macro";
+		reg = <0x3370000 0x0>;
+		clock-names = "lpass_audio_hw_vote";
+		clocks = <&lpass_audio_hw_vote 0x0>;
+		qcom,va-vdd-micb-voltage = <0x1b7740 0x1b7740>;
+		qcom,va-vdd-micb-current = <0x2bc0>;
+		qcom,va-dmic-sample-rate = <0x927c0>;
+		qcom,va-clk-mux-select = <0x1>;
+		qcom,va-island-mode-muxsel = <0x33a0000>;
+		qcom,default-clk-id = <0x0>;
+		qcom,is-used-swr-gpio = <0x0>;
+	};
+	tx_macro: tx-macro@3220000 {
+		compatible = "qcom,tx-macro";
+		reg = <0x3220000 0x0>;
+		clock-names = "tx_core_clk", "tx_npl_clk";
+		clocks = <&clock_audio_tx_1 0x0 &clock_audio_tx_2 0x0>;
+		qcom,tx-swr-gpios;
+		qcom,tx-dmic-sample-rate = <0x249f00>;
+		qcom,is-used-swr-gpio = <0x0>;
+		swr2: tx_swr_master {
+			compatible = "qcom,swr-mstr";
+			#address-cells = <0x2>;
+			#size-cells = <0x0>;
+			clock-names = "lpass_core_hw_vote", "lpass_audio_hw_vote";
+			clocks = <&lpass_core_hw_vote 0x0 &lpass_audio_hw_vote 0x0>;
+			qcom,swr_master_id = <0x3>;
+			qcom,swrm-hctl-reg = <0x32a90a8>;
+			qcom,mipi-sdw-block-packing-mode = <0x1>;
+			swrm-io-base = <0x3230000 0x0>;
+			interrupts-extended = <&intc 0x0 0xa6 0x4 &pdc 0x82 0x4>;
+			interrupt-names = "swr_master_irq", "swr_wake_irq";
+			qcom,swr-wakeup-required = <0x1>;
+			qcom,swr-num-ports = <0x3>;
+			qcom,swr-port-mapping = <0x1 0x22 0x1 0x1 0x23 0x2 0x1 0x24 0x4 0x1 0x25 0x8 0x2 0x26 0x1 0x2 0x27 0x2 0x2 0x28 0x4 0x2 0x29 0x8 0x3 0x2a 0x1 0x3 0x2b 0x2 0x3 0x2c 0x4 0x3 0x2d 0x8>;
+			qcom,swr-num-dev = <0x5>;
+			qcom,swr-phy-dev-addr = <0xd 0x1170223 0x8 0x58350223 0x8 0x58350222 0x8 0x58350221 0x8 0x58350220>;
+			qcom,swr-clock-stop-mode0 = <0x1>;
+			qcom,swr-mstr-irq-wakeup-capable = <0x1>;
+			status = "disabled";
+			wcd938x_tx_slave: wcd938x-tx-slave {
+				compatible = "qcom,wcd938x-slave";
+				reg = <0xd 0x1170223>;
+			};
+			swr_dmic_04: dmic_swr@58350223 {
+				compatible = "qcom,swr-dmic";
+				reg = <0x8 0x58350223>;
+				qcom,swr-dmic-prefix = "SWR_MIC3";
+				qcom,codec-name = "swr-dmic.04";
+				qcom,swr-dmic-supply = <0x3>;
+				qcom,wcd-handle = <&wcd938x_codec>;
+				status = "disabled";
+			};
+			swr_dmic_03: dmic_swr@58350222 {
+				compatible = "qcom,swr-dmic";
+				reg = <0x8 0x58350222>;
+				qcom,swr-dmic-prefix = "SWR_MIC2";
+				qcom,codec-name = "swr-dmic.03";
+				qcom,swr-dmic-supply = <0x1>;
+				qcom,wcd-handle = <&wcd938x_codec>;
+				status = "disabled";
+			};
+			swr_dmic_02: dmic_swr@58350221 {
+				compatible = "qcom,swr-dmic";
+				reg = <0x8 0x58350221>;
+				qcom,swr-dmic-prefix = "SWR_MIC1";
+				qcom,codec-name = "swr-dmic.02";
+				qcom,swr-dmic-supply = <0x1>;
+				qcom,wcd-handle = <&wcd938x_codec>;
+				status = "disabled";
+			};
+			swr_dmic_01: dmic_swr@58350220 {
+				compatible = "qcom,swr-dmic";
+				reg = <0x8 0x58350220>;
+				qcom,swr-dmic-prefix = "SWR_MIC0";
+				qcom,codec-name = "swr-dmic.01";
+				qcom,swr-dmic-supply = <0x3>;
+				qcom,wcd-handle = <&wcd938x_codec>;
+				status = "disabled";
+			};
+		};
+	};
+	rx_macro: rx-macro@3200000 {
+		compatible = "qcom,rx-macro";
+		reg = <0x3200000 0x0>;
+		clock-names = "rx_core_clk", "rx_npl_clk";
+		clocks = <&clock_audio_rx_1 0x0 &clock_audio_rx_2 0x0>;
+		qcom,rx-swr-gpios;
+		qcom,rx_mclk_mode_muxsel = <0x33240d8>;
+		qcom,rx-bcl-pmic-params = [00 03 48];
+		qcom,default-clk-id = <0x0>;
+		qcom,is-used-swr-gpio = <0x0>;
+		swr1: rx_swr_master {
+			compatible = "qcom,swr-mstr";
+			#address-cells = <0x2>;
+			#size-cells = <0x0>;
+			clock-names = "lpass_core_hw_vote", "lpass_audio_hw_vote";
+			clocks = <&lpass_core_hw_vote 0x0 &lpass_audio_hw_vote 0x0>;
+			qcom,swr_master_id = <0x2>;
+			qcom,swrm-hctl-reg = <0x32a90a0>;
+			qcom,mipi-sdw-block-packing-mode = <0x1>;
+			swrm-io-base = <0x3210000 0x0>;
+			interrupts = <0x0 0x9b 0x4>;
+			interrupt-names = "swr_master_irq";
+			qcom,swr-num-ports = <0x6>;
+			qcom,swr-port-mapping = <0x1 0x9 0x1 0x1 0xa 0x2 0x2 0xd 0x1 0x3 0xb 0x1 0x3 0xc 0x2 0x4 0xe 0x1 0x5 0xf 0x1 0x5 0x10 0x2 0x6 0x21 0x1>;
+			qcom,swr-num-dev = <0x2>;
+			qcom,swr-clock-stop-mode0 = <0x1>;
+			status = "disabled";
+			swr_haptics: swr_haptics@f0170220 {
+				compatible = "qcom,pm8350b-swr-haptics";
+				reg = <0x1 0xf0170220>;
+				qcom,rx_swr_ch_map = <0x0 0x1 0x1 0x0 0x21>;
+				status = "disabled";
+			};
+			wcd938x_rx_slave: wcd938x-rx-slave {
+				compatible = "qcom,wcd938x-slave";
+				reg = <0xd 0x1170224>;
+			};
+		};
+	};
+	wsa_macro: wsa-macro@3240000 {
+		compatible = "qcom,wsa-macro";
+		reg = <0x3240000 0x0>;
+		clock-names = "wsa_core_clk", "wsa_npl_clk";
+		clocks = <&clock_audio_wsa_1 0x0 &clock_audio_wsa_2 0x0>;
+		qcom,wsa-swr-gpios = <&wsa_swr_gpios>;
+		qcom,wsa-bcl-pmic-params = [00 03 48];
+		qcom,default-clk-id = <0x0>;
+		status = "disabled";
+		swr0: wsa_swr_master {
+			compatible = "qcom,swr-mstr";
+			#address-cells = <0x2>;
+			#size-cells = <0x0>;
+			clock-names = "lpass_core_hw_vote", "lpass_audio_hw_vote";
+			clocks = <&lpass_core_hw_vote 0x0 &lpass_audio_hw_vote 0x0>;
+			qcom,swr_master_id = <0x1>;
+			qcom,swrm-hctl-reg = <0x32a90b0>;
+			qcom,mipi-sdw-block-packing-mode = <0x0>;
+			swrm-io-base = <0x3250000 0x0>;
+			interrupts = <0x0 0xaa 0x4>;
+			interrupt-names = "swr_master_irq";
+			qcom,swr-num-ports = <0x8>;
+			qcom,swr-clock-stop-mode0 = <0x1>;
+			qcom,swr-port-mapping = <0x1 0x1 0x1 0x2 0x2 0xf 0x3 0x3 0x3 0x4 0x5 0x1 0x5 0x6 0xf 0x6 0x7 0x3 0x7 0x4 0x3 0x8 0x8 0x3>;
+			qcom,swr-num-dev = <0x2>;
+			qcom,dynamic-port-map-supported = <0x0>;
+			wsa883x_0221: wsa883x@02170221 {
+				compatible = "qcom,wsa883x";
+				reg = <0x2 0x2170221>;
+				qcom,spkr-sd-n-node = <&wsa_spkr_en1>;
+				qcom,bolero-handle = <&bolero>;
+				cdc-vdd-1p8-supply = <&S10B>;
+				qcom,cdc-vdd-1p8-voltage = <0x1b7740 0x1b7740>;
+				qcom,cdc-vdd-1p8-current = <0x4e20>;
+				qcom,cdc-static-supplies = "cdc-vdd-1p8";
+				qcom,wsa-prefix = "SpkrLeft";
+				status = "disabled";
+			};
+			wsa883x_0222: wsa883x@02170222 {
+				compatible = "qcom,wsa883x";
+				reg = <0x2 0x2170222>;
+				qcom,spkr-sd-n-node = <&wsa_spkr_en2>;
+				qcom,bolero-handle = <&bolero>;
+				cdc-vdd-1p8-supply = <&S10B>;
+				qcom,cdc-vdd-1p8-voltage = <0x1b7740 0x1b7740>;
+				qcom,cdc-vdd-1p8-current = <0x4e20>;
+				qcom,cdc-static-supplies = "cdc-vdd-1p8";
+				qcom,wsa-prefix = "SpkrRight";
+				status = "disabled";
+			};
+		};
+	};
+	wcd938x_codec: wcd938x-codec {
+		compatible = "qcom,wcd938x-codec";
+		qcom,split-codec = <0x1>;
+		qcom,rx_swr_ch_map = <0x0 0x9 0x1 0x0 0x9 0x0 0xa 0x2 0x0 0xa 0x1 0xd 0x1 0x0 0xd 0x2 0xb 0x1 0x0 0xb 0x2 0xc 0x2 0x0 0xc 0x3 0xe 0x1 0x0 0xe 0x4 0xf 0x1 0x0 0xf 0x4 0x10 0x2 0x0 0x10>;
+		qcom,tx_swr_ch_map = <0x0 0x12 0x1 0x0 0x22 0x0 0x13 0x2 0x0 0x23 0x1 0x14 0x1 0x0 0x24 0x1 0x15 0x2 0x0 0x25 0x2 0x16 0x1 0x0 0x26 0x2 0x17 0x2 0x0 0x27 0x2 0x11 0x4 0x0 0x28 0x2 0x18 0x4 0x0 0x28 0x2 0x19 0x8 0x0 0x29 0x3 0x1a 0x1 0x0 0x2a 0x3 0x1b 0x2 0x0 0x2b 0x3 0x1c 0x4 0x0 0x2c 0x3 0x1d 0x8 0x0 0x2d>;
+		qcom,wcd-rst-gpio-node = <&wcd938x_rst_gpio>;
+		qcom,rx-slave = <&wcd938x_rx_slave>;
+		qcom,tx-slave = <&wcd938x_tx_slave>;
+		cdc-vdd-rxtx-supply = <&S10B>;
+		qcom,cdc-vdd-rxtx-voltage = <0x1b7740 0x1b7740>;
+		qcom,cdc-vdd-rxtx-current = <0x7530>;
+		cdc-vddio-supply = <&S10B>;
+		qcom,cdc-vddio-voltage = <0x1b7740 0x1b7740>;
+		qcom,cdc-vddio-current = <0x7530>;
+		cdc-vdd-buck-supply = <&S10B>;
+		qcom,cdc-vdd-buck-voltage = <0x1b7740 0x1b7740>;
+		qcom,cdc-vdd-buck-current = <0x9eb10>;
+		cdc-vdd-mic-bias-supply = <&BOB>;
+		qcom,cdc-vdd-mic-bias-voltage = <0x324b00 0x324b00>;
+		qcom,cdc-vdd-mic-bias-current = <0x7530>;
+		qcom,cdc-micbias1-mv = <0x708>;
+		qcom,cdc-micbias2-mv = <0x708>;
+		qcom,cdc-micbias3-mv = <0x708>;
+		qcom,cdc-micbias4-mv = <0x708>;
+		qcom,cdc-static-supplies = "cdc-vdd-rxtx", "cdc-vddio", "cdc-vdd-buck", "cdc-vdd-mic-bias";
+		status = "disabled";
+	};
+};
+
+&lahaina_snd {
+	qcom,model = "lahaina-mtp-snd-card";
+	qcom,msm-mi2s-master = <0x1 0x1 0x1 0x1 0x1 0x1>;
+	qcom,wcn-bt = <0x1>;
+	qcom,ext-disp-audio-rx = <0x1>;
+	qcom,tdm-max-slots = <0x8>;
+	qcom,wcd-disabled = <0x0>;
+	qcom,audio-routing = "AMIC1", "Analog Mic1", "Analog Mic1", "MIC BIAS1", "AMIC2", "Analog Mic2", "Analog Mic2", "MIC BIAS2", "AMIC3", "Analog Mic3", "Analog Mic3", "MIC BIAS3", "AMIC4", "Analog Mic4", "Analog Mic4", "MIC BIAS3", "AMIC5", "Analog Mic5", "Analog Mic5", "MIC BIAS4", "TX DMIC0", "Digital Mic0", "TX DMIC0", "MIC BIAS3", "TX DMIC1", "Digital Mic1", "TX DMIC1", "MIC BIAS3", "TX DMIC2", "Digital Mic2", "TX DMIC2", "MIC BIAS1", "TX DMIC3", "Digital Mic3", "TX DMIC3", "MIC BIAS1", "TX DMIC4", "Digital Mic4", "TX DMIC4", "MIC BIAS4", "TX DMIC5", "Digital Mic5", "TX DMIC5", "MIC BIAS4", "IN1_HPHL", "HPHL_OUT", "IN2_HPHR", "HPHR_OUT", "IN3_AUX", "AUX_OUT", "HAP_IN", "PCM_OUT", "WSA SRC0_INP", "SRC0", "TX SWR_INPUT", "SWR_MIC0 SWR_DMIC_OUTPUT", "TX SWR_INPUT", "SWR_MIC1 SWR_DMIC_OUTPUT", "TX SWR_INPUT", "SWR_MIC2 SWR_DMIC_OUTPUT", "TX SWR_INPUT", "SWR_MIC3 SWR_DMIC_OUTPUT", "VA SWR_INPUT", "SWR_MIC0 SWR_DMIC_VA_OUTPUT", "VA SWR_INPUT", "SWR_MIC1 SWR_DMIC_VA_OUTPUT", "VA SWR_INPUT", "SWR_MIC2 SWR_DMIC_VA_OUTPUT", "VA SWR_INPUT", "SWR_MIC3 SWR_DMIC_VA_OUTPUT", "VA SWR_INPUT", "SWR_MIC0 SWR_DMIC_OUTPUT", "VA SWR_INPUT", "SWR_MIC1 SWR_DMIC_OUTPUT", "VA SWR_INPUT", "SWR_MIC2 SWR_DMIC_OUTPUT", "VA SWR_INPUT", "SWR_MIC3 SWR_DMIC_OUTPUT", "WSA_TX DEC0_INP", "TX DEC0 MUX", "WSA_TX DEC1_INP", "TX DEC1 MUX", "RX_TX DEC0_INP", "TX DEC0 MUX", "RX_TX DEC1_INP", "TX DEC1 MUX", "RX_TX DEC2_INP", "TX DEC2 MUX", "RX_TX DEC3_INP", "TX DEC3 MUX", "SpkrLeft IN", "WSA_SPK1 OUT", "SpkrRight IN", "WSA_SPK2 OUT", "TX SWR_INPUT", "WCD_TX_OUTPUT", "VA SWR_INPUT", "VA_SWR_CLK", "VA SWR_INPUT", "WCD_TX_OUTPUT", "VA_AIF1 CAP", "VA_SWR_CLK", "VA_AIF2 CAP", "VA_SWR_CLK", "VA_AIF3 CAP", "VA_SWR_CLK", "VA DMIC0", "Digital Mic0", "VA DMIC1", "Digital Mic1", "VA DMIC2", "Digital Mic2", "VA DMIC3", "Digital Mic3", "VA DMIC4", "Digital Mic4", "VA DMIC5", "Digital Mic5", "VA DMIC0", "VA MIC BIAS3", "VA DMIC1", "VA MIC BIAS3", "VA DMIC2", "VA MIC BIAS1", "VA DMIC3", "VA MIC BIAS1", "VA DMIC4", "VA MIC BIAS4", "VA DMIC5", "VA MIC BIAS4";
+	qcom,msm-mbhc-hphl-swh = <0x1>;
+	qcom,msm-mbhc-gnd-swh = <0x1>;
+	qcom,cdc-dmic01-gpios = <&cdc_dmic01_gpios>;
+	qcom,cdc-dmic23-gpios = <&cdc_dmic23_gpios>;
+	qcom,cdc-dmic45-gpios = <&cdc_dmic45_gpios>;
+	asoc-codec = <&stub_codec &bolero &wcd938x_codec &swr_haptics &wsa883x_0221 &wsa883x_0222 &swr_dmic_04 &swr_dmic_03 &swr_dmic_02 &swr_dmic_01 &ext_disp_audio_codec>;
+	asoc-codec-names = "msm-stub-codec.1", "bolero_codec", "wcd938x_codec", "swr-haptics", "wsa-codec1", "wsa-codec2", "swr-dmic.04", "swr-dmic.03", "swr-dmic.02", "swr-dmic.01", "msm-ext-disp-audio-codec-rx";
+	qcom,wsa-max-devs = <0x2>;
+	qcom,cps_reg_phy_addr = <0x3250300 0x3250304 0x3250318>;
+	qcom,cps_wsa_vbatt_temp_reg_addr = <0x3429 0x3422>;
+	qcom,cps_threshold_levels = <0x94 0xa8>;
+	qcom,cps_normal_values = <0x8e003049 0x1000304a 0xf003472>;
+	qcom,cps_lower1_values = <0x8f003049 0xd000304a 0xf003472>;
+	qcom,cps_lower2_values = <0x8f003049 0xd000304a 0x18003472>;
+	qcom,msm_audio_ssr_devs = <&audio_apr &q6core &lpi_tlmm &bolero>;
+};
+
+&q6core {
+	wsa_swr_gpios: wsa_swr_clk_data_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&wsa_swr_clk_active &wsa_swr_data_active>;
+		pinctrl-1 = <&wsa_swr_clk_sleep &wsa_swr_data_sleep>;
+		qcom,lpi-gpios;
+		qcom,tlmm-pins = <0xb3>;
+		#gpio-cells = <0x0>;
+		status = "disabled";
+	};
+	rx_swr_gpios: rx_swr_clk_data_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&rx_swr_clk_active &rx_swr_data_active &rx_swr_data1_active>;
+		pinctrl-1 = <&rx_swr_clk_sleep &rx_swr_data_sleep &rx_swr_data1_sleep>;
+		qcom,lpi-gpios;
+		qcom,tlmm-pins = <0xac>;
+		#gpio-cells = <0x0>;
+	};
+	tx_swr_gpios: tx_swr_clk_data_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&tx_swr_clk_active &tx_swr_data0_active &tx_swr_data1_active &tx_swr_data2_active>;
+		pinctrl-1 = <&tx_swr_clk_sleep &tx_swr_data0_sleep &tx_swr_data1_sleep &tx_swr_data2_sleep>;
+		qcom,lpi-gpios;
+		qcom,tlmm-pins = <0xa9>;
+		#gpio-cells = <0x0>;
+	};
+	cdc_dmic01_gpios: cdc_dmic01_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&cdc_dmic01_clk_active &cdc_dmic01_data_active>;
+		pinctrl-1 = <&cdc_dmic01_clk_sleep &cdc_dmic01_data_sleep>;
+		qcom,lpi-gpios;
+		qcom,tlmm-pins = <0xae 0xaf>;
+		#gpio-cells = <0x0>;
+	};
+	cdc_dmic23_gpios: cdc_dmic23_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&cdc_dmic23_clk_active &cdc_dmic23_data_active>;
+		pinctrl-1 = <&cdc_dmic23_clk_sleep &cdc_dmic23_data_sleep>;
+		qcom,lpi-gpios;
+		qcom,tlmm-pins = <0xb1>;
+		#gpio-cells = <0x0>;
+	};
+	cdc_dmic45_gpios: cdc_dmic45_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&cdc_dmic45_clk_active &cdc_dmic45_data_active>;
+		pinctrl-1 = <&cdc_dmic45_clk_sleep &cdc_dmic45_data_sleep>;
+		qcom,lpi-gpios;
+		qcom,tlmm-pins = <0xb4>;
+		#gpio-cells = <0x0>;
+	};
+};
+
+&va_cdc_dma_0_tx {
+	qcom,msm-dai-is-island-supported = <0x1>;
+};
+
+&q6core {
+	cdc_tert_mi2s_gpios: msm_cdc_pinctrl_tert {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0;
+		pinctrl-1;
+		#gpio-cells = <0x0>;
+	};
+};
+
+&lahaina_snd {
+	qcom,tert-mi2s-gpios = <&cdc_tert_mi2s_gpios>;
+};
+
+&bolero {
+	qcom,num-macros = <0x3>;
+};
+
+&lahaina_snd {
+	qcom,model = "lahaina-mtp-snd-card";
+	qcom,wcn-bt = <0x0>;
+	qcom,wcd-disabled = <0x1>;
+	asoc-platform = <&pcm0 &pcm1 &pcm2 &voip &voice &loopback &compress &hostless &afe &lsm &routing &compr &pcm_noirq &samsung_q6audio_adaptation>;
+	asoc-platform-names = "msm-pcm-dsp.0", "msm-pcm-dsp.1", "msm-pcm-dsp.2", "msm-voip-dsp", "msm-pcm-voice", "msm-pcm-loopback", "msm-compress-dsp", "msm-pcm-hostless", "msm-pcm-afe", "msm-lsm-client", "msm-pcm-routing", "msm-compr-dsp", "msm-pcm-dsp-noirq", "q6audio-adaptation";
+	qcom,audio-routing = "TX DMIC0", "Digital Mic0", "TX DMIC1", "Digital Mic1", "TX DMIC2", "Digital Mic2", "TX DMIC3", "Digital Mic3", "TX DMIC4", "Digital Mic4", "TX DMIC5", "Digital Mic5", "VA DMIC0", "Digital Mic0", "VA DMIC1", "Digital Mic1", "VA DMIC2", "Digital Mic2", "VA DMIC3", "Digital Mic3", "VA DMIC4", "Digital Mic4", "VA DMIC5", "Digital Mic5", "AMP0 SPK", "Left AMP SPK", "AMP1 SPK", "Right AMP SPK";
+	qcom,msm-mbhc-hphl-swh = <0x0>;
+	qcom,msm-mbhc-gnd-swh = <0x0>;
+	qcom,wsa-max-devs = <0x0>;
+	qcom,wsa-devs;
+	qcom,codec-max-aux-devs = <0x0>;
+	qcom,codec-aux-devs;
+	qcom,swr-dmic-max-devs = <0x0>;
+	qcom,cdc-dmic01-gpios = <&cdc_dmic01_gpios>;
+	qcom,cdc-dmic23-gpios = <&cdc_dmic23_gpios>;
+	qcom,cdc-dmic45-gpios = <&cdc_dmic45_gpios>;
+	fsa4480-i2c-handle;
+	qcom,pri-mi2s-gpios = <&pri_mi2s_gpios>;
+	qcom,sec-mi2s-gpios = <&sec_mi2s_gpios>;
+	qcom,tert-mi2s-gpios;
+	qcom,tdm-max-slots = <0x4>;
+	qcom,component-dai-name = "cs35l41-pcm";
+	qcom,component-devs = <&cs35l41_r>;
+};
+
+&q6core {
+	sec_mi2s_gpios: sec_mi2s_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&sec_mi2s_sck_active &sec_mi2s_ws_active &sec_mi2s_sd0_active &sec_mi2s_sd1_active>;
+		pinctrl-1 = <&sec_mi2s_sck_sleep &sec_mi2s_ws_sleep &sec_mi2s_sd0_sleep &sec_mi2s_sd1_sleep>;
+		#gpio-cells = <0x0>;
+	};
+	pri_mi2s_gpios: pri_mi2s_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&pri_tdm_clk_active &pri_tdm_sync_active &pri_tdm_din_active &pri_tdm_dout_active>;
+		pinctrl-1 = <&pri_tdm_clk_sleep &pri_tdm_sync_sleep &pri_tdm_din_sleep &pri_tdm_dout_sleep>;
+		#gpio-cells = <0x0>;
+	};
+};
+
+&dai_mi2s1_rx {
+	qcom,msm-mi2s-lines = <0x2>;
+};
+
+&dai_mi2s1_tx {
+	qcom,msm-mi2s-lines = <0x1>;
+};
+
+&tdm_pri_rx {
+	qcom,msm-cpudai-tdm-clk-rate = <0x5dc000>;
+	qcom,msm-cpudai-tdm-clk-internal = <0x1>;
+	qcom,msm-cpudai-tdm-sync-mode = <0x0>;
+	qcom,msm-cpudai-tdm-sync-src = <0x1>;
+	qcom,msm-cpudai-tdm-data-out = <0x0>;
+	qcom,msm-cpudai-tdm-invert-sync = <0x0>;
+	qcom,msm-cpudai-tdm-data-delay = <0x1>;
+	qcom,msm-cpudai-tdm-clk-attribute = [00 01];
+};
+
+&tdm_pri_tx {
+	qcom,msm-cpudai-tdm-clk-rate = <0x5dc000>;
+	qcom,msm-cpudai-tdm-clk-internal = <0x1>;
+	qcom,msm-cpudai-tdm-sync-mode = <0x0>;
+	qcom,msm-cpudai-tdm-sync-src = <0x1>;
+	qcom,msm-cpudai-tdm-data-out = <0x0>;
+	qcom,msm-cpudai-tdm-invert-sync = <0x0>;
+	qcom,msm-cpudai-tdm-data-delay = <0x1>;
+	qcom,msm-cpudai-tdm-clk-attribute = [00 01];
+};

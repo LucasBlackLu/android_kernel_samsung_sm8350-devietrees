@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Samsung Galaxy S21+ 5G (t2q) REV0.5 (r11) / REV0.6 (r13) camera csiphy
+ * mapping delta (csiphy 5/5/4). Include together with lahaina-t2q-camera.dtsi.
+ */
+
+&cam_cci0 {
+	qcom,cam-sensor1 {
+		csiphy-sd-index = <5>;
+	};
+
+	qcom,cam-sensor12 {
+		csiphy-sd-index = <5>;
+	};
+};
+
+&cam_cci1 {
+	qcom,cam-sensor2 {
+		csiphy-sd-index = <4>;
+	};
+};

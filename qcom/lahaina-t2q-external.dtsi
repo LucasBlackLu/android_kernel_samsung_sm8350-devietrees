@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Optional aggregator for the Samsung t2q subsystem overlays that need base
+ * devicetree labels not yet present in the CLO 6.12 devicetree repository.
+ *
+ * Do not include until the display, audio, camera and WLAN base devicetree
+ * nodes are merged into the lahaina base; otherwise the combined DTB build
+ * fails on unresolved overlay symbols. For REV0.5/REV0.6 also include
+ * lahaina-t2q-camera-r11.dtsi.
+ */
+#include "lahaina-t2q-display.dtsi"
+#include "lahaina-t2q-audio.dtsi"
+#include "lahaina-t2q-camera.dtsi"
+#include "lahaina-t2q-wifi.dtsi"

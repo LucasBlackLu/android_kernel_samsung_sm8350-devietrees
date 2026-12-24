@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Samsung Galaxy S21+ 5G (t2q) WLAN/CNSS nodes.
+ *
+ * Staged from the Samsung 5.4 board DTBO. Requires the CLO 6.12 WLAN base
+ * devicetree nodes wlan and cnss_pci. Include in the t2q board overlay once
+ * those nodes are available.
+ */
+
+&wlan {
+	status = "disabled";
+};
+
+&cnss_pci {
+	status = "disabled";
+};
