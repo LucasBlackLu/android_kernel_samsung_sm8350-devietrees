@@ -3436,3 +3436,11 @@ soc: soc { };
 
 #include "msm-rdbg.dtsi"
 #include "lahaina-walt.dtsi"
+
+/*
+ * CLO display SDE/DSI base nodes (display-devicetree subtree). Kept in the
+ * base DTB so board overlays (Samsung t2q display) resolve mdss_mdp,
+ * mdss_dsi0/1, mdss_dsi_phy0/1, sde_dp, sde_rscc, smmu_sde_sec/unsec and
+ * ext_disp without a separate display DTBO.
+ */
+#include "display-devicetree/display/lahaina-sde.dtsi"

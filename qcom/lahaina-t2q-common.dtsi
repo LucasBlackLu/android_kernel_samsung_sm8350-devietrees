@@ -18,15 +18,23 @@
 #include "lahaina-t2q-pinctrl.dtsi"
 
 &reserved_memory {
-	splash_memory: splash_region@e4000000 {
-		reg = <0x0 0xe4000000 0x0 0x2300000>;
-		label = "cont_splash_region";
-	};
-
-	disp_rdump_memory: disp_rdump_region@e4000000 {
+	disp_rdump_region@e4000000 {
 		reg = <0x0 0xe4000000 0x0 0x1200000>;
 		label = "disp_rdump_region";
 	};
+};
+
+/*
+ * Samsung ABL places the cont-splash and display rdump regions at 0xe4000000
+ * (CLO MTP default: 0xe1000000). Override the CLO display base nodes instead
+ * of redefining them, so the labels stay unique.
+ */
+&splash_memory {
+	reg = <0x0 0xe4000000 0x0 0x2300000>;
+};
+
+&disp_rdump_memory {
+	reg = <0xe4000000 0x001200000>;
 };
 
 / {
