@@ -3459,3 +3459,12 @@ soc: soc { };
  * WLAN) without a separate cnss DTBO.
  */
 #include "wlan-devicetree/lahaina-qca6490-cnss.dtsi"
+
+/*
+ * Legacy bolero/LPASS audio base (ported from the Samsung 5.4 G9960 tree;
+ * the public CLO 6.12 audio-devicetree is AudioReach-only). Kept in the base
+ * DTB so board overlays (Samsung t2q audio) resolve audio_apr, q6core,
+ * bolero, lpi_tlmm, lahaina_snd and the playback/capture DAIs without a
+ * separate audio DTBO.
+ */
+#include "lahaina-audio.dtsi"

@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0
 
+# The legacy audio base (lahaina-audio.dtsi) includes binding headers from
+# the repository root bindings/ directory.
+DTC_INCLUDE += $(src)/..
+
 # add-overlay defines the target with following naming convention:
 # <base>-<board>-dtbs = base.dtb board.dtbo
 #
