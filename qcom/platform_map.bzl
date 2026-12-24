@@ -498,6 +498,7 @@ _platform_map = {
             {"name": "lahaina.dtb"},
             {"name": "lahaina-v2.dtb"},
             {"name": "lahaina-v2.1.dtb"},
+            {"name": "lahaina-t2q.dtb"},
             {
                 "name": "yupikp-iot.dtb",
                 "apq": True,
@@ -591,6 +592,11 @@ _platform_map = {
             {"name": "lahainap-mtp-overlay.dtbo"},
             {"name": "lahainap-atp-overlay.dtbo"},
             {"name": "lahainap-qrd-overlay.dtbo"},
+            {"name": "t2q_chn_hkx_w00_r04.dtbo"},
+            {"name": "t2q_chn_hkx_w00_r06.dtbo"},
+            {"name": "t2q_chn_hkx_w00_r08.dtbo"},
+            {"name": "t2q_chn_hkx_w00_r11.dtbo"},
+            {"name": "t2q_chn_hkx_w00_r13.dtbo"},
         ],
     },
     "hamoa": {

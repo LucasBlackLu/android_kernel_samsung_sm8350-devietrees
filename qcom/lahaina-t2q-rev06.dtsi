@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Samsung Galaxy S21+ 5G (t2q) board revision delta: REV0.3 (r06), REV0.4
+ * (r08), REV0.5 (r11) and REV0.6 (r13) relative to the REV0.2 (r04) baseline
+ * in lahaina-t2q-common.dtsi.
+ *
+ * Differences: UWB antenna-connection status on PM8350C gpio9, rear ALS on
+ * qupv3_se15_i2c supplied from PM8350C L2, BTP regulator (pm8350c_l6) instead
+ * of the legacy LDO gpio, and the REV0.3+ OIS orientation.
+ */
+
+&pm8350c_gpios {
+	ant_connection_status: ant_connection_status {
+		pins = "gpio9";
+		function = "normal";
+		input-enable;
+		bias-disable;
+		power-source = <1>;
+	};
+
+};
+
+&pm8350c_l2 {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+};
+
+&pm8350c_l6 {
+	regulator-name = "VDD_BTP_1P8";
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1810000>;
+};
+
+&qupv3_se15_i2c {
+	als_rear@29 {
+		vdd_1p8-supply = <&pm8350c_l2>;
+	};
+};
+
+&qupv3_se0_spi {
+	uwb_spi@0 {
+		pinctrl-0 = <&uwb_ri &uwb_int &uwb_en &ant_connection_status>;
+		nxp,sr100-ant-connection-status = <&pm8350c_gpios 9 0>;
+	};
+};
+
+&soc {
+	qcom,qbt2000 {
+		compatible = "qcom,qbt2000";
+		qcom,ipc-gpio = <&tlmm 0x26 0x0>;
+		qcom,wuhb-gpio = <&tlmm 0x27 0x0>;
+		qcom,btp-regulator = "VDD_BTP_1P8";
+		qcom,position = "31.12,0.00,7.50,8.25,14.80,14.80,13.00,13.00,5.00";
+		qcom,modelinfo = "G99X";
+		qcom,min_cpufreq_limit = <0x211b00>;
+		qcom,chipid = "QBT2608";
+		pinctrl-names = "default", "pins_poweron", "pins_poweroff";
+		pinctrl-0 = <&btp_ipc_default &btp_wuhb_default>;
+		pinctrl-1 = <&btp_ipc_default>;
+		pinctrl-2 = <&btp_ipc_default>;
+	};
+};
+
+&qupv3_se2_i2c {
+	qcom,ois@51 {
+		pole-values = <0 0 1 1 0 0>;
+		gyro-orientation = <0>;
+	};
+};

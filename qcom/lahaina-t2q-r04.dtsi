@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Samsung Galaxy S21+ 5G (t2q) REV0.2 (r04) BTP/fingerprint configuration.
+ * Later revisions use the PM8350C L6 regulator instead of PM8350C gpio9 LDO.
+ */
+
+&soc {
+	qcom,qbt2000 {
+		compatible = "qcom,qbt2000";
+		qcom,ipc-gpio = <&tlmm 0x26 0x0>;
+		qcom,wuhb-gpio = <&tlmm 0x27 0x0>;
+		qcom,ldo-gpio = <&pm8350c_gpios 0x9 0x0>;
+		qcom,position = "31.12,0.00,7.50,8.25,14.80,14.80,13.00,13.00,5.00";
+		qcom,modelinfo = "G99X";
+		qcom,min_cpufreq_limit = <0x211b00>;
+		qcom,chipid = "QBT2608";
+		pinctrl-names = "default", "pins_poweron", "pins_poweroff";
+		pinctrl-0 = <&btp_ipc_default &btp_wuhb_default &btp_ldo>;
+		pinctrl-1 = <&btp_ipc_default>;
+		pinctrl-2 = <&btp_ipc_default>;
+	};
+};
