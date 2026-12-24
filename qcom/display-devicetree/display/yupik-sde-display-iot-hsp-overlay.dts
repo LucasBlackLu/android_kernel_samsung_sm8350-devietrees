@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "yupik-sde-display-idp.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Yupik IOT HSP";
+	compatible = "qcom,yupik-iot-idp", "qcom,yupik-iot", "qcom,idp";
+	qcom,msm-id = <497 0x10000>, <498 0x10000>;
+	qcom,board-id = <34 1>;
+	qcom,pmic-id = <0x0 0x0 0x0 0x3c>;
+	qcom,pmic-id-size = <4>;
+};
