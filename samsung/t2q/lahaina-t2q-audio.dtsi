@@ -2,11 +2,12 @@
 /*
  * Samsung Galaxy S21+ 5G (t2q) audio (Bolero/WCD938x/WSA/VA/LPI) wiring.
  *
- * Staged from the Samsung 5.4 board DTBO. Requires CLO 6.12 audio base
- * devicetree nodes (bolero, lahaina_snd, q6core, lpi_tlmm, playback/capture
- * DAIs and APM/APR nodes) and the display base node ext_disp_audio_codec.
- * Include in the t2q board overlay once the audio devicetree is merged.
+ * Converted from the Samsung 5.4 flattened board DTBO. The legacy bolero
+ * audio base nodes (audio_apr/q6core, bolero, lpi_tlmm, lahaina_snd and the
+ * LPASS DAIs) come from qcom/lahaina-audio.dtsi wired into lahaina.dtsi;
+ * ext_disp_audio_codec comes from the CLO display base.
  */
+#include <bindings/sound/audio-codec-port-types.h>
 
 &lpi_tlmm {
 	quat_mi2s_sck {

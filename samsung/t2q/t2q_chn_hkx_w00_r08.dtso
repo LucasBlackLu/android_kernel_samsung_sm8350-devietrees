@@ -5,12 +5,10 @@
  * Converted from the Samsung 5.4 flattened DTBO board file and adapted to
  * the CLO 6.12 LAHAINA base devicetree.
  *
- * The display, camera and wifi overlays are included below; their base nodes
- * come from the CLO display/camera/wlan-devicetree subtrees wired into
- * lahaina.dtsi. The audio block still needs CLO 6.12 legacy bolero audio base
- * DT nodes (bolero/lahaina_snd/q6core/lpi_tlmm/DAIs), which the AudioReach-only
- * CLO audio-devicetree repo does not provide, and is kept separately in
- * lahaina-t2q-audio.dtsi; include it here once those base nodes are available.
+ * The display, camera, wifi and audio overlays are included below; their
+ * base nodes come from the CLO display/camera/wlan-devicetree subtrees and
+ * the legacy bolero audio base (qcom/lahaina-audio.dtsi) wired into
+ * lahaina.dtsi.
  */
 
 /dts-v1/;
@@ -21,6 +19,7 @@
 #include "lahaina-t2q-display.dtsi"
 #include "lahaina-t2q-camera.dtsi"
 #include "lahaina-t2q-wifi.dtsi"
+#include "lahaina-t2q-audio.dtsi"
 
 / {
 	model = "Samsung T2Q PROJECT - REV0.4 (board-id,08)";

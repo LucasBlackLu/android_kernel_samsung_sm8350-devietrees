@@ -4,6 +4,8 @@
 # display/camera/wlan-devicetree subtree headers from the sibling qcom/
 # directory; keep those includes clean by adding qcom/ to the DTC search path.
 DTC_INCLUDE += $(src)/../../qcom
+# Audio binding headers live in the repository root bindings/ directory.
+DTC_INCLUDE += $(src)/../..
 
 T2Q_BOARDS += \
 	t2q_chn_hkx_w00_r04.dtbo \
