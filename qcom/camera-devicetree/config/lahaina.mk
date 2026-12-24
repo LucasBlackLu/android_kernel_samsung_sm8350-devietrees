@@ -1,0 +1,14 @@
+dtbo-y := yupik-camera.dtbo
+dtbo-y += yupik-camera-sensor-idp.dtbo
+dtbo-y += yupik-camera-sensor-qrd.dtbo
+dtbo-y += yupik-camera-sensor-rcm.dtbo
+dtbo-y += yupik-camera-sensor-rb3-gen2.dtbo
+dtbo-y += yupik-camera-sensor-idp-controller.dtbo
+dtbo-y += lahaina-camera.dtbo
+dtbo-y += lahaina-camera-sensor-cdp.dtbo
+dtbo-y += lahaina-camera-sensor-mtp.dtbo
+dtbo-y += lahaina-camera-sensor-qrd.dtbo
+dtbo-y += lahaina-camera-sensor-hdk.dtbo
+dtbo-y += lahaina-camera-sensor-hhg.dtbo
+dtbo-y += yupik-camera-sensor-aio-blinkii.dtbo
+dtbo-y += yupik-camera-sensor-iot-360-camera.dtbo
