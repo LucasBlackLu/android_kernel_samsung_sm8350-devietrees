@@ -6,6 +6,10 @@
 DTC_INCLUDE += $(src)/../../qcom
 # Audio binding headers live in the repository root bindings/ directory.
 DTC_INCLUDE += $(src)/../..
+# The CLO camera base pulled in via lahaina.dtsi needs <dt-bindings/msm-camera.h>
+# from the camera-kernel techpack (sibling sm8350-modules repo). Each subdir is a
+# separate kbuild invocation, so this must be repeated here, not only in qcom/.
+DTC_INCLUDE += $(srctree)/../sm8350-modules/qcom/opensource/camera-kernel
 
 T2Q_BOARDS += \
 	t2q_chn_hkx_w00_r04.dtbo \

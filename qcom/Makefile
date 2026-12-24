@@ -4,6 +4,11 @@
 # the repository root bindings/ directory.
 DTC_INCLUDE += $(src)/..
 
+# The CLO camera base (camera-devicetree/lahaina-camera.dtsi) includes
+# <dt-bindings/msm-camera.h>, which is provided by the camera-kernel techpack
+# in the sibling sm8350-modules repo (the same header the camera Kbuild uses).
+DTC_INCLUDE += $(srctree)/../sm8350-modules/qcom/opensource/camera-kernel
+
 # add-overlay defines the target with following naming convention:
 # <base>-<board>-dtbs = base.dtb board.dtbo
 #
