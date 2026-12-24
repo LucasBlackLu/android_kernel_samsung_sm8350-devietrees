@@ -406,19 +406,12 @@ NOAPQ_LAHAINA_BOARDS += \
 		lahaina-mtp-hsp-pro-overlay.dtbo \
 		lahaina-qrd-hsp-pro-overlay.dtbo \
 		lahaina-mtp-v2-overlay.dtbo \
-		lahaina-mtp-v2.1-overlay.dtbo \
-		t2q_chn_hkx_w00_r04.dtbo \
-		t2q_chn_hkx_w00_r06.dtbo \
-		t2q_chn_hkx_w00_r08.dtbo \
-		t2q_chn_hkx_w00_r11.dtbo \
-		t2q_chn_hkx_w00_r13.dtbo
-
-lahaina-t2q-dtb-$(CONFIG_ARCH_LAHAINA) += lahaina-t2q.dtb
+		lahaina-mtp-v2.1-overlay.dtbo
 
 lahaina-dtb-$(CONFIG_ARCH_LAHAINA) += \
 	$(call add-overlays, $(NOAPQ_LAHAINA_BOARDS),$(LAHAINA_BASE_DTB)) \
 	$(call add-overlays, $(LAHAINA_BOARDS),$(LAHAINA_APQ_BASE_DTB))
-lahaina-overlays-dtb-$(CONFIG_ARCH_LAHAINA) += $(NOAPQ_LAHAINA_BOARDS) $(LAHAINA_BASE_DTB) $(LAHAINA_APQ_BASE_DTB) $(LAHAINA_BOARDS) $(lahaina-t2q-dtb-y)
+lahaina-overlays-dtb-$(CONFIG_ARCH_LAHAINA) += $(NOAPQ_LAHAINA_BOARDS) $(LAHAINA_BASE_DTB) $(LAHAINA_APQ_BASE_DTB) $(LAHAINA_BOARDS)
 
 dtb-y += $(lahaina-dtb-y) $(lahaina-overlays-dtb-y)
 
