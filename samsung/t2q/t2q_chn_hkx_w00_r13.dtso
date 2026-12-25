@@ -7,7 +7,7 @@
  *
  * The display, camera, wifi and audio overlays are included below; their
  * base nodes come from the CLO display/camera/wlan-devicetree subtrees and
- * the legacy bolero audio base (qcom/lahaina-audio.dtsi) wired into
+ * the AudioReach audio base (qcom/lahaina-audio.dtsi) wired into
  * lahaina.dtsi. REV0.6 uses the r11 camera csiphy mapping delta
  * (lahaina-t2q-camera-r11.dtsi).
  */
