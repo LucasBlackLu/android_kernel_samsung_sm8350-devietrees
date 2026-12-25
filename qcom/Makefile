@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
 
-# The legacy audio base (lahaina-audio.dtsi) includes binding headers from
+# The AudioReach audio base (lahaina-audio.dtsi) includes binding headers from
 # the repository root bindings/ directory.
 DTC_INCLUDE += $(src)/..
 
